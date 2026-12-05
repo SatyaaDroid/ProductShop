@@ -1,0 +1,10 @@
+# Local email inbox for development. Captures every email the API sends.
+#   docker compose up -d      ->  inbox UI at http://localhost:8025
+services:
+  mailpit:
+    image: axllent/mailpit:v1.34
+    container_name: productshop-mailpit
+    ports:
+      - "1025:1025" # SMTP (the API sends here)
+      - "8025:8025" # Web UI (open in your browser)
+    restart: unless-stopped
