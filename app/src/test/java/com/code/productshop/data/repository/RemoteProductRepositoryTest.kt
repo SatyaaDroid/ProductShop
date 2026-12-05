@@ -1,6 +1,7 @@
 package com.code.productshop.data.repository
 
 import com.code.productshop.data.remote.CatalogApi
+import com.code.productshop.data.remote.SafeApiCall
 import com.code.productshop.data.remote.dto.EnquiryResponseDto
 import com.code.productshop.data.remote.dto.ProductDto
 import com.code.productshop.data.remote.dto.RatingDto
@@ -20,8 +21,8 @@ import java.io.IOException
 class RemoteProductRepositoryTest {
 
     private val api: CatalogApi = mockk()
-    private val json = Json { ignoreUnknownKeys = true }
-    private val repository = RemoteProductRepository(api, json)
+    private val safeApiCall = SafeApiCall(Json { ignoreUnknownKeys = true })
+    private val repository = RemoteProductRepository(api, safeApiCall)
 
     @Test
     fun `getFeaturedProducts returns mapped domain products on success`() = runTest {
