@@ -61,4 +61,51 @@ class SubmitEnquiryUseCaseTest {
 
         assertEquals(SubmitEnquiryResult.Success(expectedResponse), result)
     }
+
+    @Test
+    fun `accepts 10 digit phone number without plus sign`() {
+        val errors = useCase.validate(
+            name = "Jane Doe",
+            email = "jane@example.com",
+            phone = "9876543210",
+            message = "",
+        )
+
+        assertEquals(null, errors.phoneError)
+    }
+
+    @Test
+    fun `accepts 13 character phone number with plus sign`() {
+        val errors = useCase.validate(
+            name = "Jane Doe",
+            email = "jane@example.com",
+            phone = "+919876543210",
+            message = "",
+        )
+
+        assertEquals(null, errors.phoneError)
+    }
+
+    @Test
+    fun `rejects invalid phone lengths with and without plus sign`() {
+        val invalidPhones = listOf(
+            "987654321",      // 9 digits without +
+            "98765432101",    // 11 digits without +
+            "+91987654321",   // 12 chars with +
+            "+9198765432101", // 14 chars with +
+            "+91 987654321",  // non-digit after +
+            "98765-4321",     // non-digit without +
+            "+",              // only +
+        )
+
+        invalidPhones.forEach { phone ->
+            val errors = useCase.validate(
+                name = "Jane Doe",
+                email = "jane@example.com",
+                phone = phone,
+                message = "",
+            )
+            assertNotNull("Expected phone error for '$phone'", errors.phoneError)
+        }
+    }
 }

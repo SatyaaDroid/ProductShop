@@ -78,10 +78,16 @@ class SubmitEnquiryUseCase @Inject constructor(
             else -> null
         }
         val phoneError = when {
-            phone.length > MAX_PHONE_LENGTH -> "Phone must be $MAX_PHONE_LENGTH characters or fewer"
-            phone.isNotEmpty() && !PHONE_REGEX.matches(phone) ->
-                "Phone can only contain digits, spaces, +, - and brackets"
-            else -> null
+            phone.isEmpty() -> null
+            phone.startsWith("+") -> {
+                if (PHONE_WITH_PLUS_REGEX.matches(phone)) {
+                    null
+                } else {
+                    "Phone number with + must be 13 characters (e.g. +919876543210)"
+                }
+            }
+            PHONE_WITHOUT_PLUS_REGEX.matches(phone) -> null
+            else -> "Phone number must be 10 digits"
         }
         val messageError = when {
             message.length > MAX_MESSAGE_LENGTH ->
@@ -99,9 +105,9 @@ class SubmitEnquiryUseCase @Inject constructor(
     private companion object {
         const val MAX_NAME_LENGTH = 100
         const val MAX_EMAIL_LENGTH = 254
-        const val MAX_PHONE_LENGTH = 12
         const val MAX_MESSAGE_LENGTH = 1000
         val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
-        val PHONE_REGEX = Regex("^[+()\\d\\s-]*$")
+        val PHONE_WITH_PLUS_REGEX = Regex("^\\+\\d{12}$")
+        val PHONE_WITHOUT_PLUS_REGEX = Regex("^\\d{10}$")
     }
 }

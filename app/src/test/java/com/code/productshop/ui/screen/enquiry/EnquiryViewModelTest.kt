@@ -62,7 +62,7 @@ class EnquiryViewModelTest {
                     productId = 1,
                     name = "Jane Doe",
                     email = "jane@example.com",
-                    phone = "+1 555-0100",
+                    phone = "+919876543210",
                     message = "Is this in stock?",
                 ),
             )
@@ -71,7 +71,7 @@ class EnquiryViewModelTest {
         val viewModel = createViewModel()
         viewModel.onIntent(EnquiryIntent.NameChanged("  Jane Doe "))
         viewModel.onIntent(EnquiryIntent.EmailChanged("jane@example.com"))
-        viewModel.onIntent(EnquiryIntent.PhoneChanged("+1 555-0100"))
+        viewModel.onIntent(EnquiryIntent.PhoneChanged("+919876543210"))
         viewModel.onIntent(EnquiryIntent.MessageChanged("Is this in stock?"))
         viewModel.onIntent(EnquiryIntent.SubmitClicked)
         advanceUntilIdle()
